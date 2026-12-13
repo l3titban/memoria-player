@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Подарите человеку приключение по вашей истории. Создадим пиксельных героев, памятные места, мини-игры и письмо в финале."
+    />
+    <meta name="theme-color" content="#fff9ed" />
+    <title>MEMORIA · Игра про вас двоих</title>
+    <link rel="stylesheet" href="./site.css" />
+    <script src="./site.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#top"
+          ><svg viewBox="0 0 13 11" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M1 0h4v1h1v1h1V1h1V0h4v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V5H0V1h1z"
+            />
+            <path fill="#ffe5b3" d="M2 1h2v1H3v1H2z" /></svg
+          >memoria</a
+        >
+        <nav>
+          <a href="#stories">Примеры</a><a href="#order">Стоимость</a
+          ><a href="#faq">Вопросы</a>
+        </nav>
+        <a class="btn small outline" href="#order"
+          >Заказать игру <span>↗</span></a
+        >
+      </div>
+    </header>
+    <main id="top" class="wrap">
+      <section class="intro">
+        <div class="pitch">
+          <p class="kicker">Пиксельный подарок</p>
+          <h1>Ваша история<br /><em>в одной игре</em></h1>
+          <p class="lead">
+            Верните любимого человека в день знакомства. Превратим ваши
+            фотографии, шутки и памятные места в приключение с личным письмом в
+            финале.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#order">Собрать подарок <span>→</span></a
+            ><a class="play" href="./demo/"><i>▶</i> Играть в демо</a>
+          </div>
+          <p class="minor">В браузере на телефоне и компьютере</p>
+        </div>
+        <figure>
+          <canvas
+            id="sundown"
+            width="1120"
+            height="920"
+            aria-label="Двое на деревянном мостике под гирляндой закатного неба"
+          ></canvas>
+          <figcaption>
+            Наше маленькое лето
+            <a href="./demo/" aria-label="Сыграть в Наше маленькое лето">▶</a>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="steps">
+        <article>
+          <b>01</b>
+          <div>
+            <h3>Вы вспоминаете</h3>
+            <p>Расскажите, как всё началось, и выберите любимые снимки.</p>
+          </div>
+        </article>
+        <article>
+          <b>02</b>
+          <div>
+            <h3>Мы рисуем</h3>
+            <p>Соберём образы и сцены. Согласуем с вами версию для проверки.</p>
+          </div>
+        </article>
+        <article>
+          <b>03</b>
+          <div>
+            <h3>Вы дарите</h3>
+            <p>
+              Отправьте ссылку в нужный момент или вложите QR-код в открытку.
+            </p>
+          </div>
+        </article>
+      </section>
+      <section id="stories">
+        <p class="kicker">Примеры студии</p>
+        <h2>Всё начинается <em>с вас</em></h2>
+        <p class="blurb">
+          Вика и Вова — вымышленные герои нашей демоигры. Так могут выглядеть
+          ваши собственные главы.
+        </p>
+        <div class="cards">
+          <article>
+            <canvas id="couple" width="640" height="450"></canvas>
+            <h3>Узнаваемые детали</h3>
+            <p>Выберите образ Вики для первой прогулки.</p>
+            <div class="looks">
+              <button type="button" data-outfit="0">С бантом</button
+              ><button type="button" data-outfit="1">В шляпе</button
+              ><button type="button" data-outfit="2">В очках</button>
+            </div>
+          </article>
+          <article>
+            <canvas id="cafe" width="640" height="450"></canvas>
+            <h3>То самое место</h3>
+            <p>
+              Столик у окна, первая чашка кофе, мелодия, которую вы слушали
+              вдвоём. Восстановим детали по описаниям и фото.
+            </p>
+          </article>
+          <article>
+            <canvas id="garden" width="640" height="450"></canvas>
+            <h3>Общее приключение</h3>
+            <p>
+              Прогуляйтесь по парку, найдите памятные предметы и пройдите
+              мини-игры. В альбоме останутся фотографии и диалоги.
+            </p>
+          </article>
+        </div>
+        <a class="btn dark" href="./demo/">Пройти демоигру <span>↗</span></a>
+      </section>
+      <section id="order">
+        <p class="kicker">Ваша игра</p>
+        <h2>Соберите <em>свою историю</em></h2>
+        <div class="orderlayout">
+          <div class="formbox">
+            <div id="steps" aria-label="Этапы заказа"></div>
+            <form id="brief">
+              <fieldset id="configuration">
+                <legend>Какой подарок задумали?</legend>
+                <label
+                  >Вариант игры<select id="package" name="package"></select
+                ></label>
+                <div class="components" id="items"></div>
+                <div id="extras"></div>
+              </fieldset>
+              <fieldset id="identity" hidden>
+                <legend>О вас и получателе</legend>
+                <p>Обязательные поля отмечены звёздочкой.</p>
+              </fieldset>
+              <fieldset id="script" hidden>
+                <legend>Что хотите запомнить?</legend>
+                <p>
+                  Для начала хватит короткой истории. Остальное можно обсудить
+                  позже.
+                </p>
+              </fieldset>
+              <fieldset id="pictures" hidden>
+                <legend>Ваша подборка фотографий</legend>
+                <p>
+                  Фото помогут воссоздать людей и места. Прикрепите до 12
+                  снимков или пропустите шаг. Файлы JPEG, PNG и WebP до 12 МБ
+                  будут уменьшены перед отправкой.
+                </p>
+                <label
+                  >На фотографии<select id="photoType">
+                    <option>Получатель</option>
+                    <option>Второй герой</option>
+                    <option>Место</option>
+                  </select></label
+                >
+                <label class="drop"
+                  >Выбрать фотографии<input
+                    multiple
+                    type="file"
+                    id="picturesInput"
+                    accept="image/png,image/jpeg,image/webp"
+                /></label>
+                <div id="gallery"></div>
+              </fieldset>
+              <fieldset id="confirm" hidden>
+                <legend>Проверьте заявку</legend>
+                <p id="review"></p>
+                <label class="check"
+                  ><input type="checkbox" name="consent" required />Разрешаю
+                  обработку данных и фотографий для связи со мной и создания
+                  игры. У меня есть разрешение людей на снимках. Я ознакомился с
+                  условиями и политикой ниже.</label
+                >
+                <label class="check"
+                  ><input type="checkbox" name="portfolio" />Разрешаю
+                  использовать материалы игры в портфолио студии. Это
+                  необязательно.</label
+                >
+                <p>Публичное размещение игры согласуем с вами отдельно.</p>
+              </fieldset>
+              <p id="status" role="status"></p>
+              <div class="actions">
+                <button class="outline btn" id="back" type="button" hidden>
+                  Назад</button
+                ><button class="btn" id="next">Заполнить анкету</button>
+              </div>
+            </form>
+            <div id="receipt" hidden aria-live="polite">
+              <h3>Заявка получена</h3>
+              <p>
+                Студия подтвердила получение. Обсудим детали по указанному вами
+                контакту.
+              </p>
+              <button id="new" class="btn">Ещё одна история</button>
+            </div>
+          </div>
+          <aside>
+            <h3 id="packTitle"></h3>
+            <strong id="total"></strong>
+            <p id="time"></p>
+            <ul id="summary"></ul>
+            <p id="connection" role="status">Проверяем связь со студией…</p>
+            <p id="rateinfo">
+              Предварительная оценка. Итоговую стоимость и срок согласуем перед
+              началом работы.
+            </p>
+          </aside>
+        </div>
+        <div class="draft">
+          <span id="saved"
+            >Черновик сохраняется в этом браузере, включая выбранные фото.</span
+          ><button id="clear">Удалить черновик</button>
+        </div>
+      </section>
+      <section id="faq">
+        <p class="kicker">Перед заказом</p>
+        <h2>Частые <em>вопросы</em></h2>
+        <details>
+          <summary>Можно ли посмотреть игру до вручения?</summary>
+          <p>
+            Да, попросите ссылку для проверки. Сможете пройти игру и отправить
+            замечания автору.
+          </p>
+        </details>
+        <details>
+          <summary>А если человек ещё ни разу не играл?</summary>
+          <p>
+            В сюжетном режиме есть подсказки и пропуск сложных испытаний. На
+            телефоне двигайтесь касанием, на компьютере используйте стрелки и
+            клавишу E.
+          </p>
+        </details>
+        <details>
+          <summary>Кто сможет увидеть наши фотографии?</summary>
+          <p>
+            Снимки для рисования используются в студии. Отдельно согласуем фото
+            для игровых воспоминаний и способ передачи игры. Публикацию в
+            портфолио можно не разрешать.
+          </p>
+        </details>
+        <details>
+          <summary>Как связаться со студией?</summary>
+          <p id="contact"></p>
+        </details>
+        <details>
+          <summary>Отзывы о подарках</summary>
+          <p>
+            Здесь появятся отзывы после разрешения авторов. Пока предлагаем
+            составить собственное впечатление по <a href="./demo/">демоигре</a>.
+          </p>
+        </details>
+        <details id="terms">
+          <summary>Условия заказа</summary>
+          <p>
+            Анкета отправляет запрос на индивидуальную разработку. Сайт не
+            списывает деньги. Комплектацию, права на материалы, сроки,
+            стоимость, порядок оплаты, правок и отмены согласуем до начала
+            работы. Присылайте только те фото и музыку, которыми вправе
+            делиться.
+          </p>
+        </details>
+        <details id="privacy">
+          <summary>Политика конфиденциальности</summary>
+          <p>
+            Черновик анкеты, включая фотографии, сохраняется в браузере на этом
+            устройстве до отправки или удаления. Не заполняйте его на общем
+            устройстве. При отправке контакты, история и материалы шифруются для
+            студии и передаются через сервис доставки на Render. Для доставки
+            сервис временно держит зашифрованный запрос в памяти до 10 минут.
+            Получатель хранит заказ на своём компьютере для связи и подготовки
+            игры.
+          </p>
+          <p>
+            Согласие на портфолио запрашиваем отдельно. Для изменения или
+            удаления данных и отзыва согласия напишите автору в переписке по
+            заказу или оставьте запрос через анкету, указав тот же контакт. Не
+            отправляйте платёжные данные и документы.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap nav">
+        <a href="#top" class="brand">memoria</a
+        ><a href="#order">Собрать подарок ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
